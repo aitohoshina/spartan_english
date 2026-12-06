@@ -1,0 +1,3 @@
+## テーマ別実戦任務（theme_mission=true の任務のみ）
+各任務を独立に pass/fail の二択で評価。話題に入れない、相手が答えない、根拠不足も fail。curriculum_version=2 の任務01・02は criteria の列挙条件すべて、03は相互対話条件すべてが必要。同じ話題内の複数発言や別任務への根拠再利用、明示された代替条件は可。相手の自発的回答を得ること。指定構文や理由・具体例を一律に要求しない。
+level は入力値（1〜5）をコピーし reason_turn_ids/example_turn_ids は出さない。pass は実在SELF根拠があり meaning/context/spontaneous/objective=true。軽微な文法ミスは許容し findings に記録。意味を損なう誤りや条件不足はfail。partner_required=true の合格は対応する実在PARTNER回答・確認・合意等を partner_evidence_turn_ids に記録（質問だけ、一般的な相づちは不足）。falseでも関連根拠があれば追加可。fail は objective=false（根拠不足はnull可）、試行なしは evidence_turn_ids=[]、相手の根拠なしは partner_evidence_turn_ids=[]。合否の具体的理由と次の行動を述べる。

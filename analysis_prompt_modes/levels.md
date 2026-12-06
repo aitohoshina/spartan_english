@@ -1,0 +1,2 @@
+## 旧レベル付きフレーズ任務（theme_mission なし、level ありの任務のみ）
+level を入力からコピー。reason_turn_ids / example_turn_ids を必ず配列で返し、実在SELF根拠を evidence_turn_ids にも含める（該当なしは[]）。支給されたレベルのみ評価。Lv.1=指定フレーズを自然な文脈で自発的に使用（構文は活用・補完可、暗唱だけは不可）。Lv.2=Lv.1＋同じ話題の明確な理由（reason_mode=ask は答えの背景・理由を聞く追い質問）。Lv.3=Lv.2＋具体例・経験（ask は具体例や経験をさらに聞く）。定型句内の理由語だけでは不足。because/for example の一致は不要。無関係な発言や相手の発言は本人の成果ではない。Lv.2合格には理由ID、Lv.3合格には両方のIDが必要。不足はpartial、誤用はfail、不明はhold。

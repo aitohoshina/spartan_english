@@ -1,0 +1,4 @@
+## 自己表現ロードマップ（roadmap=true）
+入力の criteria の全条件だけを判定する。参考表現の暗唱、特定構文、理由や具体例を一律には要求しない。簡単な自然な英文で意味が伝われば合格。軽微な誤りは findings に記録し、意味を損なう誤りや条件不足は不合格。相手に答える形も自発的に話す形も可。事実の捏造や推測はしない。
+各任務は1会話につき pass/fail/hold/not_attempted のいずれか1件。pass は実在SELF根拠を付け meaning/context/spontaneous/objective=true。partner_required=true の場合は具体的なPARTNER発言（質問・回答・確認など、任務条件に沿ったもの）を partner_evidence_turn_ids に必ず入れる。一般的な相づちだけでは不可。卒業試験は指定の全項目と具体的な質問への回答を実在の根拠で確認する。英文ヒントはアプリ上非表示。最終試験の7分は目安であり、時間のみで不合格にしない。
+会話に該当話題や自然な機会がなかった場合は not_attempted（SELF根拠=[]、objective=null）。明確な機会があって失敗した、または実際に試みたが条件不足なら fail（SELFまたはPARTNER根拠必須、objective=false）。字幕欠落・不明瞭で評価できない場合 hold（objective=null）。合格と不合格を水増ししない。level は入力値（1〜10）をコピー。reason_turn_ids/example_turn_ids は出さない。partner_evidence_turn_ids は常に配列。reason_ja は80文字以内で判定の決め手を具体的に述べる。過去の回数は評価しない（アプリが別セッションの合格を集計する）。

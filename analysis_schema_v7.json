@@ -1,0 +1,582 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spartan English analysis v7 / communication review and reflection training",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": 7
+    },
+    "session_id": {
+      "type": "string",
+      "pattern": "^(chat|pr)-"
+    },
+    "transcript_hash": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "summary": {
+      "type": "object",
+      "properties": {
+        "overview_ja": {
+          "type": "string",
+          "minLength": 1
+        },
+        "strengths_ja": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "priorities_ja": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "next_tasks_ja": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "overview_ja",
+        "strengths_ja",
+        "priorities_ja",
+        "next_tasks_ja"
+      ],
+      "additionalProperties": false
+    },
+    "coverage": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "issues",
+              "filler",
+              "uncertain",
+              "fragment"
+            ]
+          },
+          "note_ja": {
+            "type": "string"
+          },
+          "speech_status": {
+            "type": "string",
+            "enum": [
+              "correct",
+              "error",
+              "abandoned",
+              "interrupted",
+              "uncertain",
+              "filler"
+            ]
+          }
+        },
+        "required": [
+          "turn_ids",
+          "status",
+          "note_ja",
+          "speech_status"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "ok"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "speech_status": {
+                  "enum": [
+                    "correct"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "issues"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "speech_status": {
+                  "enum": [
+                    "correct",
+                    "error"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "filler"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "speech_status": {
+                  "enum": [
+                    "filler"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "uncertain"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "speech_status": {
+                  "enum": [
+                    "uncertain"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "fragment"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "speech_status": {
+                  "enum": [
+                    "abandoned",
+                    "interrupted"
+                  ]
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "grammar",
+              "naturalness",
+              "hesitation",
+              "asr",
+              "clarity",
+              "good_usage"
+            ]
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "article",
+              "tense",
+              "agreement",
+              "word_order",
+              "preposition",
+              "verb_form",
+              "plural",
+              "pronoun",
+              "word_choice",
+              "collocation",
+              "other",
+              "none"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "original": {
+            "type": "string",
+            "minLength": 1
+          },
+          "corrected": {
+            "type": "string"
+          },
+          "natural": {
+            "type": "string"
+          },
+          "translation_ja": {
+            "type": "string"
+          },
+          "explanation_ja": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "id",
+          "turn_ids",
+          "kind",
+          "category",
+          "confidence",
+          "original",
+          "corrected",
+          "natural",
+          "translation_ja",
+          "explanation_ja"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "opportunities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "partner_turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "self_turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true
+          },
+          "topic_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "reason_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "response_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "follow_up_en": {
+            "type": "string"
+          },
+          "follow_up_ja": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string",
+            "enum": [
+              "misunderstanding",
+              "off_topic_reply",
+              "missing_response",
+              "inappropriate_reaction",
+              "lack_of_empathy",
+              "conversation_break",
+              "lack_of_self_disclosure",
+              "missed_follow_up"
+            ]
+          },
+          "partner_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "self_ja": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "partner_turn_ids",
+          "self_turn_ids",
+          "topic_ja",
+          "reason_ja",
+          "response_en",
+          "response_ja",
+          "follow_up_en",
+          "follow_up_ja",
+          "category",
+          "partner_ja",
+          "self_ja"
+        ],
+        "additionalProperties": false,
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "self_turn_ids": {
+                  "maxItems": 0
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "category": {
+                  "const": "missing_response"
+                },
+                "self_ja": {
+                  "const": ""
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "self_ja": {
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        ]
+      }
+    },
+    "review_cards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "type": {
+            "type": "string",
+            "description": "pronunciation requires at least one referenced finding with kind asr, hesitation or clarity. Naturalness-based cards use sentence, pattern, vocabulary or conversation; do not use pronunciation for naturalness alone.",
+            "enum": [
+              "sentence",
+              "pattern",
+              "vocabulary",
+              "conversation",
+              "pronunciation"
+            ]
+          },
+          "front_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "answer_en": {
+            "type": "string",
+            "minLength": 1
+          },
+          "meaning_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "explanation_ja": {
+            "type": "string",
+            "minLength": 1
+          },
+          "source_turn_ids": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "uniqueItems": true,
+            "minItems": 1
+          },
+          "source_ids": {
+            "type": "array",
+            "description": "Nonempty references to existing findings.id or opportunities.id. At least one referenced source must overlap source_turn_ids. For pronunciation, at least one reference must be a finding of kind asr, hesitation or clarity. Generate pronunciation cards from those findings only; separate naturalness and other practice goals. Cross-reference validation is performed by learning.validate, not JSON Schema.",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            },
+            "minItems": 1
+          },
+          "examples": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "en": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "ja": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "required": [
+                "en",
+                "ja"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "required": [
+          "id",
+          "type",
+          "front_ja",
+          "answer_en",
+          "meaning_ja",
+          "explanation_ja",
+          "source_turn_ids",
+          "source_ids",
+          "examples",
+          "alternatives"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "reflection_training": {
+      "type": "array",
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "properties": {
+          "finding_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "priority_reason_ja": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 400
+          },
+          "ipa": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000,
+            "pattern": "^/.+/$"
+          },
+          "katakana": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "stress_text": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 1000
+          },
+          "rhythm": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 50
+                },
+                "strength": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 3
+                }
+              },
+              "required": [
+                "text",
+                "strength"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "pronunciation_notes_ja": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 4,
+            "items": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 400
+            }
+          }
+        },
+        "required": [
+          "finding_id",
+          "priority_reason_ja",
+          "ipa",
+          "katakana",
+          "stress_text",
+          "rhythm",
+          "pronunciation_notes_ja"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "session_id",
+    "transcript_hash",
+    "summary",
+    "coverage",
+    "findings",
+    "opportunities",
+    "review_cards",
+    "reflection_training"
+  ],
+  "additionalProperties": false
+}
