@@ -1,0 +1,2 @@
+/* Only the portfolio status strip is new. Original application CSS is unchanged. */
+.portfolio-notice{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px;margin:0 0 16px;padding:10px 14px;border:1px solid #c7d2de;border-radius:8px;background:#f3f6fa;color:#34495e;font-size:12px;line-height:1.65}.portfolio-notice strong{color:#a84e0b;white-space:nowrap}.portfolio-notice span{flex:1;min-width:220px}.portfolio-notice a{color:#28577d;font-weight:700;white-space:nowrap}
